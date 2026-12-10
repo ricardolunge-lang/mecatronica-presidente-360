@@ -41,7 +41,7 @@ export default function Estoque() {
     <>
       <Titulo t="Estoque de peças" sub={`${ps.length} itens · valor em estoque (custo) ${brl(valor)}`}>
         <label className="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" checked={falta} onChange={(e) => setFalta(e.target.checked)} /> Só abaixo do mínimo</label>
-        <input placeholder="Buscar peça, código ou aplicação" value={busca} onChange={(e) => setBusca(e.target.value)} className="inp w-64" />
+        <input placeholder="Buscar peça, código ou aplicação" value={busca} onChange={(e) => setBusca(e.target.value)} className="inp w-64!" />
         <button className="btn" onClick={() => setEdit({ unidade: "un" })}>+ Nova peça</button>
       </Titulo>
       <div className="card overflow-x-auto p-0">

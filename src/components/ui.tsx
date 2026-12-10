@@ -16,7 +16,7 @@ export function Titulo({ t, sub, children }: { t: string; sub?: string; children
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div><h1 className="font-display text-3xl font-extrabold text-marinho">{t}</h1>{sub && <p className="mt-1 text-slate-500">{sub}</p>}</div>
-      <div className="flex flex-wrap gap-2">{children}</div>
+      <div className="flex flex-wrap items-center gap-2">{children}</div>
     </div>
   );
 }

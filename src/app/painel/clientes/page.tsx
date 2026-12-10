@@ -25,7 +25,7 @@ export default function Clientes() {
   return (
     <>
       <Titulo t="Clientes e veículos" sub={`${cs.length} clientes`}>
-        <input placeholder="Nome, telefone ou placa" value={busca} onChange={(e) => setBusca(e.target.value)} className="inp w-64" />
+        <input placeholder="Nome, telefone ou placa" value={busca} onChange={(e) => setBusca(e.target.value)} className="inp w-64!" />
         <button className="btn" onClick={() => setNovo(true)}>+ Novo cliente</button>
       </Titulo>
       <div className="card overflow-x-auto p-0">

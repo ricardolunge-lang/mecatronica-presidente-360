@@ -48,7 +48,7 @@ export default function CRM() {
   return (
     <>
       <Titulo t="CRM · Funil de leads" sub="Arraste os cards entre as etapas. Leads do site entram em Novo lead.">
-        <input placeholder="Buscar..." value={busca} onChange={(e) => setBusca(e.target.value)} className="inp w-56" />
+        <input placeholder="Buscar..." value={busca} onChange={(e) => setBusca(e.target.value)} className="inp w-56!" />
         <button className="btn" onClick={() => setEdit({ etapa: "novo", origem: "WhatsApp" })}>+ Novo lead</button>
       </Titulo>
       <div className="-mx-4 flex gap-4 overflow-x-auto px-4 pb-4">
