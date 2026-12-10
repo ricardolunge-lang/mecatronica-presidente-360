@@ -67,6 +67,24 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ATALHOS */}
+      <section className="bg-noite pb-16 pt-4 lg:pt-16">
+        <div className="mx-auto grid max-w-7xl gap-5 px-6 md:grid-cols-2">
+          {[["/servicos", "/img/m-macacao.jpg", "Serviços", "Diagnóstico, troca de óleo do câmbio, reparo e pacotes MP.", "Ver serviços e agendar"], ["/pecas", "/img/m-recepcao.jpg", "Peças", "Óleos, filtros, embreagens DSG e mecatrônica com orientação técnica.", "Ver peças e pedir orçamento"]].map(([h, img, t, d, c]) => (
+            <a key={h} href={h} className="group relative flex min-h-72 items-end overflow-hidden rounded-2xl ring-1 ring-white/10">
+              <Image src={img} alt="" fill className="object-cover transition duration-700 group-hover:scale-105" sizes="(min-width:768px) 50vw, 100vw" />
+              <div className="absolute inset-0 bg-gradient-to-t from-noite via-noite/70 to-noite/10" />
+              <div className="relative p-8 text-white">
+                <Tracos className="h-5 w-8" />
+                <h2 className="mt-4 font-display text-4xl font-extrabold">{t}</h2>
+                <p className="mt-2 max-w-sm text-white/75">{d}</p>
+                <span className="mt-6 inline-block rounded-lg bg-amarelo px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wide text-marinho">{c} →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
       {/* ESPECIALIDADES */}
       <section id="especialidades" className="bg-white py-28">
         <div className="mx-auto max-w-7xl px-6">
