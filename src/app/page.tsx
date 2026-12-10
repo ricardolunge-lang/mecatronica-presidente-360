@@ -70,9 +70,9 @@ export default function Home() {
       {/* ATALHOS */}
       <section className="bg-noite pb-16 pt-4 lg:pt-16">
         <div className="mx-auto grid max-w-7xl gap-5 px-6 md:grid-cols-2">
-          {[["/servicos", "/img/m-macacao.jpg", "Serviços", "Diagnóstico, troca de óleo do câmbio, reparo e pacotes MP.", "Ver serviços e agendar"], ["/pecas", "/img/m-recepcao.jpg", "Peças", "Óleos, filtros, embreagens DSG e mecatrônica com orientação técnica.", "Ver peças e pedir orçamento"]].map(([h, img, t, d, c]) => (
+          {[["/servicos", "/img/m-macacao.jpg", "Serviços", "Diagnóstico, troca de óleo do câmbio, reparo e pacotes MP.", "Ver serviços e agendar"], ["/pecas", "/img/m-homem.jpg", "Peças", "Óleos, filtros, embreagens DSG e mecatrônica com orientação técnica.", "Ver peças e pedir orçamento"]].map(([h, img, t, d, c]) => (
             <a key={h} href={h} className="group relative flex min-h-72 items-end overflow-hidden rounded-2xl ring-1 ring-white/10">
-              <Image src={img} alt="" fill className="object-cover transition duration-700 group-hover:scale-105" sizes="(min-width:768px) 50vw, 100vw" />
+              <Image src={img} alt="" fill className="object-cover object-[center_30%] transition duration-700 group-hover:scale-105" sizes="(min-width:768px) 50vw, 100vw" />
               <div className="absolute inset-0 bg-gradient-to-t from-noite via-noite/70 to-noite/10" />
               <div className="relative p-8 text-white">
                 <Tracos className="h-5 w-8" />
