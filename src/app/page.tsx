@@ -50,7 +50,7 @@ export default function Home() {
             <Tracos className="h-5 w-8" /> Centro Especialista em Transmissão
           </div>
           <h1 className="reveal mt-6 max-w-4xl font-display text-5xl [text-shadow:0_2px_30px_rgba(3,15,38,.7)] font-extrabold leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl">
-            Seu câmbio nas mãos de quem <span className="text-amarelo">só faz isso.</span>
+            Seu câmbio nas mãos de quem <br className="hidden lg:block" /><span className="text-amarelo">só faz isso.</span>
           </h1>
           <p className="reveal mt-8 max-w-xl text-lg text-white/90 [text-shadow:0_1px_12px_rgba(3,15,38,.9)]">
             DSG, CVT, automático e automatizado. Diagnóstico preciso, troca de óleo, reparo e peças, com leva e traz e acompanhamento do seu carro em tempo real.
