@@ -1,9 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
 import Reveal from "@/components/Reveal";
+import { SiteFooter, SiteHeader, Tracos, WA } from "@/components/Site";
 
-const WA = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP}?text=${encodeURIComponent("Olá! Quero falar com um especialista em câmbio.")}`;
 
 const CAMBIOS = [
   { t: "DSG / DCT", d: "Dupla embreagem seca e banhada. Mecatrônica, embreagem, adaptação e reaprendizado." },
@@ -31,47 +30,26 @@ const PASSOS = [
   ["Entrega com teste", "Teste de rodagem, garantia e entrega na sua porta."],
 ];
 
-function Traços({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 60 40" className={className} aria-hidden>
-      <path d="M8 38 L22 2 H34 L20 38 Z" fill="#FEC530" />
-      <path d="M28 38 L42 2 H54 L40 38 Z" fill="#FEC530" />
-    </svg>
-  );
-}
 
 export default function Home() {
   return (
     <main className="overflow-x-hidden">
       <Reveal />
-      {/* NAV */}
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-noite/70 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-          <Link href="/"><Image src="/hor-neg.svg" alt="Mecatrônica Presidente" width={220} height={46} priority /></Link>
-          <nav className="hidden items-center gap-8 text-sm font-medium text-white/80 lg:flex">
-            <a href="#especialidades" className="hover:text-amarelo">Especialidades</a>
-            <a href="#servicos" className="hover:text-amarelo">Serviços</a>
-            <a href="#pacotes" className="hover:text-amarelo">Pacotes</a>
-            <a href="#leva-e-traz" className="hover:text-amarelo">Leva e traz</a>
-            <a href="#empresas" className="hover:text-amarelo">Empresas</a>
-          </nav>
-          <a href="#orcamento" className="rounded-lg bg-amarelo px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-marinho">Agendar diagnóstico</a>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* HERO */}
-      <section className="grain relative flex min-h-[100svh] items-end bg-noite pb-20 pt-32">
-        <video autoPlay muted loop playsInline preload="auto" poster="/video/hero-poster.jpg" className="hero-zoom absolute inset-0 h-full w-full object-cover opacity-60"><source src="/video/hero.mp4" type="video/mp4" /></video>
-        <div className="absolute inset-0 bg-gradient-to-t from-noite via-noite/70 to-noite/20" />
-        <div className="absolute inset-0 bg-gradient-to-r from-noite/95 via-noite/60 to-transparent" />
+      <section className="grain relative flex min-h-[100svh] items-end overflow-hidden bg-noite pb-16 pt-32">
+        <video autoPlay muted loop playsInline preload="auto" poster="/video/hero-poster.jpg" className="hero-zoom absolute inset-0 h-full w-full object-cover"><source src="/video/hero.mp4" type="video/mp4" /></video>
+        <div className="absolute inset-0 bg-gradient-to-t from-noite via-noite/30 to-noite/10 lg:via-transparent" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-noite/85 via-noite/35 to-transparent lg:block" />
         <div className="relative mx-auto w-full max-w-7xl px-6">
           <div className="reveal flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.25em] text-amarelo">
-            <Traços className="h-5 w-8" /> Centro Especialista em Transmissão
+            <Tracos className="h-5 w-8" /> Centro Especialista em Transmissão
           </div>
-          <h1 className="reveal mt-6 max-w-4xl font-display text-5xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl">
+          <h1 className="reveal mt-6 max-w-4xl font-display text-5xl [text-shadow:0_2px_30px_rgba(3,15,38,.7)] font-extrabold leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl">
             Seu câmbio nas mãos de quem <span className="text-amarelo">só faz isso.</span>
           </h1>
-          <p className="reveal mt-8 max-w-xl text-lg text-white/75">
+          <p className="reveal mt-8 max-w-xl text-lg text-white/90 [text-shadow:0_1px_12px_rgba(3,15,38,.9)]">
             DSG, CVT, automático e automatizado. Diagnóstico preciso, troca de óleo, reparo e peças, com leva e traz e acompanhamento do seu carro em tempo real.
           </p>
           <div className="reveal mt-10 flex flex-wrap gap-4">
@@ -96,7 +74,7 @@ export default function Home() {
           <div className="mt-16 grid gap-px overflow-hidden rounded-2xl bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
             {CAMBIOS.map((c, i) => (
               <div key={c.t} className="reveal group bg-white p-8 transition hover:bg-marinho" style={{ transitionDelay: `${i * 80}ms` }}>
-                <Traços className="h-6 w-9" />
+                <Tracos className="h-6 w-9" />
                 <h3 className="mt-8 font-display text-2xl font-bold text-marinho group-hover:text-white">{c.t}</h3>
                 <p className="mt-3 text-slate-600 group-hover:text-white/70">{c.d}</p>
               </div>
@@ -125,6 +103,28 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <a href="/servicos" className="reveal mt-10 inline-block rounded-lg bg-amarelo px-8 py-4 font-display font-extrabold uppercase tracking-wide text-marinho">Ver todos os serviços</a>
+          </div>
+        </div>
+      </section>
+
+      {/* PEÇAS */}
+      <section id="pecas" className="relative overflow-hidden bg-noite py-28 text-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
+          <div>
+            <p className="reveal text-sm font-bold uppercase tracking-[0.2em] text-amarelo">Peças de transmissão</p>
+            <h2 className="reveal mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">A peça certa para o seu câmbio, indicada por especialista.</h2>
+            <p className="reveal mt-6 text-lg text-white/70">Óleos especificados, filtros, kits de embreagem DSG, mecatrônicas, juntas e componentes. Venda no balcão, para oficinas parceiras e frotas, com orientação técnica de quem trabalha só com transmissão.</p>
+            <a href="/pecas" className="reveal mt-10 inline-block rounded-lg bg-amarelo px-8 py-4 font-display font-extrabold uppercase tracking-wide text-marinho">Ver peças e pedir orçamento</a>
+          </div>
+          <div className="reveal grid grid-cols-2 gap-4">
+            {[["Óleos e fluidos", "ATF, DSG/DCT e CVT na especificação da montadora"], ["Filtros e juntas", "Kits de manutenção completos por modelo"], ["Embreagens DSG", "Kits de embreagem dupla seca e banhada"], ["Mecatrônica e eletrônica", "Unidades, solenoides e sensores"]].map(([t, d]) => (
+              <div key={t} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+                <Tracos className="h-5 w-8" />
+                <h3 className="mt-6 font-display text-lg font-bold">{t}</h3>
+                <p className="mt-2 text-sm text-white/60">{d}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -161,7 +161,7 @@ export default function Home() {
             <p className="reveal mt-6 text-lg text-slate-600">Buscamos o carro na sua casa ou empresa, fazemos o diagnóstico e devolvemos pronto. Você acompanha cada etapa pelo celular, com um link exclusivo da sua ordem de serviço.</p>
             <ul className="reveal mt-8 space-y-3 text-marinho">
               {["Coleta agendada no seu horário", "Status do carro em tempo real", "Entrega com teste de rodagem"].map((x) => (
-                <li key={x} className="flex items-center gap-3 font-medium"><Traços className="h-4 w-6" />{x}</li>
+                <li key={x} className="flex items-center gap-3 font-medium"><Tracos className="h-4 w-6" />{x}</li>
               ))}
             </ul>
           </div>
@@ -206,7 +206,7 @@ export default function Home() {
       <section id="orcamento" className="grain relative bg-marinho py-28">
         <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-[1fr_1.2fr]">
           <div className="text-white">
-            <Traços className="reveal h-8 w-12" />
+            <Tracos className="reveal h-8 w-12" />
             <h2 className="reveal mt-6 font-display text-4xl font-extrabold tracking-tight sm:text-6xl">Conte o que o seu câmbio está fazendo.</h2>
             <p className="reveal mt-6 text-lg text-white/70">Um especialista analisa e responde com o próximo passo. Sem compromisso.</p>
             <a href={WA} target="_blank" className="reveal mt-10 inline-flex items-center gap-3 font-display text-lg font-bold text-amarelo">Prefere WhatsApp? Chame agora →</a>
@@ -215,17 +215,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="bg-noite py-14 text-white/60">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-8 px-6">
-          <Image src="/hor-neg.svg" alt="Mecatrônica Presidente" width={200} height={42} />
-          <p className="text-sm">© 2026 Mecatrônica Presidente. Centro Especialista em Transmissão.</p>
-          <Link href="/login" className="text-sm hover:text-amarelo">Área da equipe</Link>
-        </div>
-      </footer>
-
-      <a href={WA} target="_blank" aria-label="WhatsApp" className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl">
-        <svg viewBox="0 0 24 24" className="h-7 w-7 fill-current"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.8a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.8 17.9L.1 24l6.3-1.6A11.8 11.8 0 1 0 12 .2z"/></svg>
-      </a>
+      <SiteFooter />
     </main>
   );
 }

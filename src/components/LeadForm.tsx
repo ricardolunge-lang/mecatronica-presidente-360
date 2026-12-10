@@ -5,7 +5,7 @@ import { CAMBIOS } from "@/lib/etapas";
 
 const INTERESSES = ["Diagnóstico do câmbio", "Troca de óleo do câmbio", "Reparo / revisão do câmbio", "Pacote MP Care / Care PLUS", "Compra de peças", "Atendimento para frota (B2B)", "Outro"];
 
-export default function LeadForm() {
+export default function LeadForm({ interesse, origem, pecas }: { interesse?: string; origem?: string; pecas?: boolean } = {}) {
   const [st, setSt] = useState<"idle" | "env" | "ok" | "erro">("idle");
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -15,7 +15,9 @@ export default function LeadForm() {
       p_nome: f.get("nome"), p_telefone: f.get("telefone"), p_email: f.get("email") || null,
       p_veiculo: f.get("veiculo"), p_cambio: f.get("cambio"), p_interesse: f.get("interesse"),
       p_mensagem: f.get("mensagem"), p_leva_e_traz: f.get("leva") === "on",
+      p_origem: (() => { const u = new URLSearchParams(window.location.search); const src = u.get("utm_source"); return [origem ?? "Site", src && `${src}${u.get("utm_campaign") ? "/" + u.get("utm_campaign") : ""}`].filter(Boolean).join(" · "); })(),
     });
+    if (!error && typeof window !== "undefined") (window as unknown as { dataLayer?: object[] }).dataLayer?.push({ event: "lead_enviado", origem });
     setSt(error ? "erro" : "ok");
   }
   if (st === "ok")
@@ -37,16 +39,16 @@ export default function LeadForm() {
         <option value="" disabled className="text-marinho">Tipo de câmbio</option>
         {CAMBIOS.map((x) => <option key={x} className="text-marinho">{x}</option>)}
       </select>
-      <select name="interesse" className={`${c} sm:col-span-2`} defaultValue="">
+      <select name="interesse" className={`${c} sm:col-span-2`} defaultValue={interesse ?? ""} key={interesse}>
         <option value="" disabled className="text-marinho">O que você precisa?</option>
-        {INTERESSES.map((x) => <option key={x} className="text-marinho">{x}</option>)}
+        {[...(interesse && !INTERESSES.includes(interesse) ? [interesse] : []), ...INTERESSES].map((x) => <option key={x} className="text-marinho">{x}</option>)}
       </select>
-      <textarea name="mensagem" rows={3} placeholder="Conte o sintoma: tranco, patinando, luz no painel, barulho..." className={`${c} sm:col-span-2`} />
-      <label className="flex items-center gap-3 text-sm text-white/80 sm:col-span-2">
+      <textarea name="mensagem" rows={3} placeholder={pecas ? "Quais peças você procura? Código, modelo do câmbio, quantidade..." : "Conte o sintoma: tranco, patinando, luz no painel, barulho..."} className={`${c} sm:col-span-2`} />
+      {!pecas && <label className="flex items-center gap-3 text-sm text-white/80 sm:col-span-2">
         <input type="checkbox" name="leva" className="h-5 w-5 accent-[#FEC530]" /> Quero o leva e traz (buscamos o carro para você)
-      </label>
+      </label>}
       <button disabled={st === "env"} className="rounded-lg bg-amarelo px-6 py-4 font-display text-base font-extrabold uppercase tracking-wide text-marinho transition hover:brightness-95 sm:col-span-2">
-        {st === "env" ? "Enviando..." : "Quero falar com um especialista"}
+        {st === "env" ? "Enviando..." : pecas ? "Pedir orçamento de peças" : "Quero falar com um especialista"}
       </button>
       {st === "erro" && <p className="text-sm text-red-300 sm:col-span-2">Não foi possível enviar. Tente de novo ou chame no WhatsApp.</p>}
     </form>
