@@ -61,9 +61,9 @@ export default function Home() {
 
       {/* HERO */}
       <section className="grain relative flex min-h-[100svh] items-end bg-noite pb-20 pt-32">
-        <Image src="/img/m-fachada.jpg" alt="" fill priority className="object-cover object-[80%_center] opacity-40" sizes="100vw" />
+        <video autoPlay muted loop playsInline preload="auto" poster="/video/hero-poster.jpg" className="hero-zoom absolute inset-0 h-full w-full object-cover opacity-60"><source src="/video/hero.mp4" type="video/mp4" /></video>
         <div className="absolute inset-0 bg-gradient-to-t from-noite via-noite/70 to-noite/20" />
-        <div className="absolute inset-0 bg-gradient-to-r from-noite via-noite/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-noite/95 via-noite/60 to-transparent" />
         <div className="relative mx-auto w-full max-w-7xl px-6">
           <div className="reveal flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.25em] text-amarelo">
             <Traços className="h-5 w-8" /> Centro Especialista em Transmissão
