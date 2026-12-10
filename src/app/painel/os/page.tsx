@@ -23,16 +23,16 @@ export default function OSLista() {
         <label className="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" checked={fim} onChange={(e) => setFim(e.target.checked)} /> Mostrar entregues, garantia e canceladas</label>
         <Link href="/painel/clientes" className="btn">+ Nova OS (escolher cliente)</Link>
       </Titulo>
-      <div className="-mx-4 flex gap-4 overflow-x-auto px-4 pb-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
         {cols.map((et) => {
           const col = os.filter((o) => o.etapa === et.id);
           return (
-            <div key={et.id} onDragOver={(e) => e.preventDefault()} onDrop={() => drag && mover(drag, et.id)} className="w-64 shrink-0 rounded-xl bg-slate-200/60 p-3">
+            <div key={et.id} onDragOver={(e) => e.preventDefault()} onDrop={() => drag && mover(drag, et.id)} className="rounded-xl bg-slate-200/60 p-3">
               <div className="mb-3 flex items-center justify-between px-1">
                 <h3 className="text-sm font-bold text-marinho">{et.nome}</h3>
                 <span className="rounded-full bg-white px-2 text-xs font-semibold text-slate-600">{col.length}</span>
               </div>
-              <div className="min-h-24 space-y-2">
+              <div className="min-h-16 space-y-2">
                 {col.map((o) => (
                   <Link key={o.id} href={`/painel/os/${o.id}`} draggable onDragStart={() => setDrag(o.id)} className="block rounded-lg border border-slate-200 bg-white p-3 shadow-sm hover:border-azul">
                     <div className="flex justify-between text-xs"><b className="text-azul">#{o.numero}</b>{o.leva_e_traz && <span className="rounded bg-amarelo px-1.5 font-bold text-marinho">LEVA E TRAZ</span>}</div>

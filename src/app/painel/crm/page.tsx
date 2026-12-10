@@ -51,17 +51,17 @@ export default function CRM() {
         <input placeholder="Buscar..." value={busca} onChange={(e) => setBusca(e.target.value)} className="inp w-56!" />
         <button className="btn" onClick={() => setEdit({ etapa: "novo", origem: "WhatsApp" })}>+ Novo lead</button>
       </Titulo>
-      <div className="-mx-4 flex gap-4 overflow-x-auto px-4 pb-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
         {ETAPAS_LEAD.map((et) => {
           const col = vis.filter((l) => l.etapa === et.id);
           return (
             <div key={et.id} onDragOver={(e) => e.preventDefault()} onDrop={() => drag && mover(drag, et.id)}
-              className={`w-72 shrink-0 rounded-xl p-3 ${et.id === "perdido" ? "bg-red-50" : "bg-slate-200/60"}`}>
+              className={`rounded-xl p-3 ${et.id === "perdido" ? "bg-red-50" : "bg-slate-200/60"}`}>
               <div className="mb-3 flex items-center justify-between px-1">
                 <h3 className="text-sm font-bold text-marinho">{et.nome}</h3>
                 <span className="rounded-full bg-white px-2 text-xs font-semibold text-slate-600">{col.length}</span>
               </div>
-              <div className="min-h-24 space-y-2">
+              <div className="min-h-16 space-y-2">
                 {col.map((l) => (
                   <div key={l.id} draggable onDragStart={() => setDrag(l.id)} onClick={() => setEdit(l)}
                     className="cursor-pointer rounded-lg border border-slate-200 bg-white p-3 shadow-sm hover:border-azul">

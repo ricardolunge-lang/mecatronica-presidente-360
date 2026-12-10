@@ -45,7 +45,7 @@ export default function PainelLayout({ children }: { children: React.ReactNode }
           <Image src="/hor-neg.svg" alt="" width={150} height={32} />
           <button onClick={() => setMenu(!menu)} className="text-white">☰</button>
         </div>
-        <main className="mx-auto max-w-7xl p-4 sm:p-8">{children}</main>
+        <main className="mx-auto max-w-[1800px] p-4 sm:p-8">{children}</main>
       </div>
     </div>
   );
