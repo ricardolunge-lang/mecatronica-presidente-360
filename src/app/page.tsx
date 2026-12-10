@@ -41,11 +41,11 @@ export default function Home() {
       <section className="grain relative flex flex-col overflow-hidden bg-noite pb-14 pt-20 lg:min-h-[100svh] lg:flex-row lg:items-end lg:pb-16 lg:pt-32">
         <div className="relative h-[62svh] w-full overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
           <video autoPlay muted loop playsInline preload="auto" poster="/video/hero-poster.jpg" className="hero-zoom absolute inset-0 h-full w-full object-cover"><source src="/video/hero.mp4" type="video/mp4" /></video>
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-noite to-transparent lg:hidden" />
+          <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-noite via-noite/70 to-transparent lg:hidden" />
         </div>
         <div className="absolute inset-0 hidden bg-gradient-to-t from-noite via-transparent to-noite/10 lg:block" />
         <div className="absolute inset-0 hidden bg-gradient-to-r from-noite/85 via-noite/35 to-transparent lg:block" />
-        <div className="relative mx-auto -mt-11 w-full max-w-7xl px-6 lg:mt-0">
+        <div className="relative mx-auto -mt-[114px] w-full max-w-7xl px-6 lg:mt-0">
           <div className="reveal flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.25em] text-amarelo">
             <Tracos className="h-5 w-8" /> Centro Especialista em Transmissão
           </div>
