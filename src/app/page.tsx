@@ -45,7 +45,7 @@ export default function Home() {
         </div>
         <div className="absolute inset-0 hidden bg-gradient-to-t from-noite via-transparent to-noite/10 lg:block" />
         <div className="absolute inset-0 hidden bg-gradient-to-r from-noite/85 via-noite/35 to-transparent lg:block" />
-        <div className="relative mx-auto -mt-6 w-full max-w-7xl px-6 lg:mt-0">
+        <div className="relative mx-auto -mt-11 w-full max-w-7xl px-6 lg:mt-0">
           <div className="reveal flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.25em] text-amarelo">
             <Tracos className="h-5 w-8" /> Centro Especialista em Transmissão
           </div>
