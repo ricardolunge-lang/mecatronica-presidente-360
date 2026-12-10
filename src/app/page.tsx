@@ -1,69 +1,231 @@
 import Image from "next/image";
+import Link from "next/link";
+import LeadForm from "@/components/LeadForm";
+import Reveal from "@/components/Reveal";
+
+const WA = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP}?text=${encodeURIComponent("Olá! Quero falar com um especialista em câmbio.")}`;
+
+const CAMBIOS = [
+  { t: "DSG / DCT", d: "Dupla embreagem seca e banhada. Mecatrônica, embreagem, adaptação e reaprendizado." },
+  { t: "CVT", d: "Fluido correto, corrente, polias e corpo de válvulas. Diagnóstico antes de qualquer troca." },
+  { t: "Automático convencional", d: "Conversor de torque, corpo de válvulas, solenoides e revisão completa." },
+  { t: "Automatizado", d: "Atuadores, embreagem e calibração dos câmbios automatizados de uma embreagem." },
+];
+const SERVICOS = [
+  { n: "01", t: "Diagnóstico especializado", d: "Scanner dedicado, leitura de adaptações, pressões e teste de rodagem. Você recebe o laudo antes de decidir." },
+  { n: "02", t: "Troca de óleo do câmbio", d: "Óleo especificado pela montadora, filtro e reaprendizado eletrônico. A manutenção que mais evita reparo caro." },
+  { n: "03", t: "Reparo e revisão", d: "Mecatrônica, TCU, embreagem dupla, conversor e retífica completa, com garantia." },
+  { n: "04", t: "Peças de transmissão", d: "Óleos, filtros, kits de embreagem, juntas e componentes. Venda no balcão e para outras oficinas." },
+];
+const PACOTES = [
+  { t: "MP Transmission Check", d: "Check-up completo do câmbio com laudo técnico.", tag: "Diagnóstico" },
+  { t: "MP Care", d: "Preventiva com troca de óleo e inspeção geral.", tag: "Preventiva" },
+  { t: "MP Care PLUS", d: "Óleo, filtro e adaptação eletrônica completa.", tag: "Mais escolhido" },
+  { t: "MP Drivetrain Premium", d: "Câmbio, embreagem, diferencial e coxins.", tag: "Completo" },
+];
+const PASSOS = [
+  ["Você chama", "Pelo site ou WhatsApp. Se preferir, buscamos o carro."],
+  ["Diagnóstico", "O especialista identifica a causa, não só o sintoma."],
+  ["Orçamento claro", "Você aprova peça por peça, sem surpresa."],
+  ["Acompanhamento", "Um link mostra cada etapa do seu carro na oficina."],
+  ["Entrega com teste", "Teste de rodagem, garantia e entrega na sua porta."],
+];
+
+function Traços({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 60 40" className={className} aria-hidden>
+      <path d="M8 38 L22 2 H34 L20 38 Z" fill="#FEC530" />
+      <path d="M28 38 L42 2 H54 L40 38 Z" fill="#FEC530" />
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="overflow-x-hidden">
+      <Reveal />
+      {/* NAV */}
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-noite/70 backdrop-blur-xl">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+          <Link href="/"><Image src="/hor-neg.svg" alt="Mecatrônica Presidente" width={220} height={46} priority /></Link>
+          <nav className="hidden items-center gap-8 text-sm font-medium text-white/80 lg:flex">
+            <a href="#especialidades" className="hover:text-amarelo">Especialidades</a>
+            <a href="#servicos" className="hover:text-amarelo">Serviços</a>
+            <a href="#pacotes" className="hover:text-amarelo">Pacotes</a>
+            <a href="#leva-e-traz" className="hover:text-amarelo">Leva e traz</a>
+            <a href="#empresas" className="hover:text-amarelo">Empresas</a>
+          </nav>
+          <a href="#orcamento" className="rounded-lg bg-amarelo px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-marinho">Agendar diagnóstico</a>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section className="grain relative flex min-h-[100svh] items-end bg-noite pb-20 pt-32">
+        <Image src="/img/m-fachada.jpg" alt="" fill priority className="object-cover object-[80%_center] opacity-40" sizes="100vw" />
+        <div className="absolute inset-0 bg-gradient-to-t from-noite via-noite/70 to-noite/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-noite via-noite/80 to-transparent" />
+        <div className="relative mx-auto w-full max-w-7xl px-6">
+          <div className="reveal flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.25em] text-amarelo">
+            <Traços className="h-5 w-8" /> Centro Especialista em Transmissão
+          </div>
+          <h1 className="reveal mt-6 max-w-4xl font-display text-5xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl">
+            Seu câmbio nas mãos de quem <span className="text-amarelo">só faz isso.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="reveal mt-8 max-w-xl text-lg text-white/75">
+            DSG, CVT, automático e automatizado. Diagnóstico preciso, troca de óleo, reparo e peças, com leva e traz e acompanhamento do seu carro em tempo real.
           </p>
+          <div className="reveal mt-10 flex flex-wrap gap-4">
+            <a href="#orcamento" className="rounded-lg bg-amarelo px-8 py-4 font-display font-extrabold uppercase tracking-wide text-marinho transition hover:brightness-95">Falar com especialista</a>
+            <a href={WA} target="_blank" className="rounded-lg border border-white/25 px-8 py-4 font-display font-bold uppercase tracking-wide text-white transition hover:border-amarelo hover:text-amarelo">WhatsApp</a>
+          </div>
+          <div className="reveal mt-16 grid max-w-3xl grid-cols-3 gap-6 border-t border-white/15 pt-8 text-white">
+            {[["4", "tipos de câmbio"], ["100%", "foco em transmissão"], ["Leva", "e traz do seu carro"]].map(([a, b]) => (
+              <div key={b}><div className="font-display text-3xl font-extrabold text-amarelo sm:text-4xl">{a}</div><div className="mt-1 text-sm text-white/60">{b}</div></div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* ESPECIALIDADES */}
+      <section id="especialidades" className="bg-white py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="reveal max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-azul">Especialidades</p>
+            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-marinho sm:text-5xl">Oficina generalista troca peça. Especialista resolve a causa.</h2>
+          </div>
+          <div className="mt-16 grid gap-px overflow-hidden rounded-2xl bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
+            {CAMBIOS.map((c, i) => (
+              <div key={c.t} className="reveal group bg-white p-8 transition hover:bg-marinho" style={{ transitionDelay: `${i * 80}ms` }}>
+                <Traços className="h-6 w-9" />
+                <h3 className="mt-8 font-display text-2xl font-bold text-marinho group-hover:text-white">{c.t}</h3>
+                <p className="mt-3 text-slate-600 group-hover:text-white/70">{c.d}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* SERVIÇOS */}
+      <section id="servicos" className="relative bg-marinho py-28 text-white">
+        <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-2">
+          <div className="reveal relative aspect-[4/5] overflow-hidden rounded-2xl lg:sticky lg:top-28 lg:self-start">
+            <Image src="/img/m-macacao.jpg" alt="Especialista Mecatrônica Presidente na oficina" fill className="object-cover" sizes="(min-width:1024px) 50vw, 100vw" />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-marinho to-transparent p-8">
+              <p className="font-display text-2xl font-bold">Equipe dedicada só a transmissões.</p>
+            </div>
+          </div>
+          <div>
+            <p className="reveal text-sm font-bold uppercase tracking-[0.2em] text-amarelo">Serviços</p>
+            <h2 className="reveal mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Tudo que envolve o seu câmbio, em um só lugar.</h2>
+            <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
+              {SERVICOS.map((s) => (
+                <div key={s.n} className="reveal grid grid-cols-[3rem_1fr] gap-4 py-8">
+                  <span className="font-display text-sm font-bold text-amarelo">{s.n}</span>
+                  <div><h3 className="font-display text-2xl font-bold">{s.t}</h3><p className="mt-2 text-white/70">{s.d}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PACOTES */}
+      <section id="pacotes" className="bg-slate-50 py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="reveal flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-azul">Pacotes MP</p>
+              <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-marinho sm:text-5xl">Cuidado programado para o câmbio durar.</h2>
+            </div>
+            <a href="#orcamento" className="font-display font-bold uppercase tracking-wide text-marinho underline decoration-amarelo decoration-4 underline-offset-8">Consultar valores</a>
+          </div>
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {PACOTES.map((p, i) => (
+              <div key={p.t} className={`reveal flex flex-col rounded-2xl p-8 ${i === 2 ? "bg-marinho text-white shadow-2xl shadow-marinho/30 lg:-translate-y-4" : "bg-white text-marinho ring-1 ring-slate-200"}`} style={{ transitionDelay: `${i * 80}ms` }}>
+                <span className={`self-start rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${i === 2 ? "bg-amarelo text-marinho" : "bg-slate-100 text-slate-600"}`}>{p.tag}</span>
+                <h3 className="mt-8 font-display text-2xl font-extrabold">{p.t}</h3>
+                <p className={`mt-3 flex-1 ${i === 2 ? "text-white/70" : "text-slate-600"}`}>{p.d}</p>
+                <a href="#orcamento" className={`mt-8 rounded-lg py-3 text-center font-display text-sm font-bold uppercase tracking-wide ${i === 2 ? "bg-amarelo text-marinho" : "bg-marinho text-white"}`}>Quero este</a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LEVA E TRAZ */}
+      <section id="leva-e-traz" className="relative overflow-hidden bg-white py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
+          <div>
+            <p className="reveal text-sm font-bold uppercase tracking-[0.2em] text-azul">Leva e traz</p>
+            <h2 className="reveal mt-4 font-display text-4xl font-extrabold tracking-tight text-marinho sm:text-5xl">Não pare o seu dia por causa do câmbio.</h2>
+            <p className="reveal mt-6 text-lg text-slate-600">Buscamos o carro na sua casa ou empresa, fazemos o diagnóstico e devolvemos pronto. Você acompanha cada etapa pelo celular, com um link exclusivo da sua ordem de serviço.</p>
+            <ul className="reveal mt-8 space-y-3 text-marinho">
+              {["Coleta agendada no seu horário", "Status do carro em tempo real", "Entrega com teste de rodagem"].map((x) => (
+                <li key={x} className="flex items-center gap-3 font-medium"><Traços className="h-4 w-6" />{x}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="reveal relative aspect-[16/10] overflow-hidden rounded-2xl shadow-2xl">
+            <Image src="/img/m-van.jpg" alt="Van do leva e traz Mecatrônica Presidente" fill className="object-cover" sizes="(min-width:1024px) 50vw, 100vw" />
+          </div>
+        </div>
+      </section>
+
+      {/* COMO FUNCIONA */}
+      <section className="bg-noite py-28 text-white">
+        <div className="mx-auto max-w-7xl px-6">
+          <h2 className="reveal max-w-2xl font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Como funciona o atendimento</h2>
+          <ol className="mt-16 grid gap-8 md:grid-cols-5">
+            {PASSOS.map(([t, d], i) => (
+              <li key={t} className="reveal border-t-2 border-amarelo pt-6" style={{ transitionDelay: `${i * 90}ms` }}>
+                <span className="font-display text-5xl font-extrabold text-white/15">0{i + 1}</span>
+                <h3 className="mt-2 font-display text-xl font-bold">{t}</h3>
+                <p className="mt-2 text-sm text-white/60">{d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* B2B */}
+      <section id="empresas" className="bg-white py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
+          <div className="reveal relative aspect-[16/10] overflow-hidden rounded-2xl">
+            <Image src="/img/m-dupla.jpg" alt="Equipe Mecatrônica Presidente" fill className="object-cover" sizes="(min-width:1024px) 50vw, 100vw" />
+          </div>
+          <div>
+            <p className="reveal text-sm font-bold uppercase tracking-[0.2em] text-azul">Para empresas e oficinas</p>
+            <h2 className="reveal mt-4 font-display text-4xl font-extrabold tracking-tight text-marinho sm:text-5xl">O especialista por trás de frotas e oficinas parceiras.</h2>
+            <p className="reveal mt-6 text-lg text-slate-600">Atendemos frotas, locadoras, concessionárias e oficinas que precisam de um parceiro em transmissão. Faturamento, prioridade na fila e venda de peças com condição especial.</p>
+            <a href="#orcamento" className="reveal mt-8 inline-block rounded-lg bg-marinho px-8 py-4 font-display font-bold uppercase tracking-wide text-white">Quero ser parceiro</a>
+          </div>
+        </div>
+      </section>
+
+      {/* ORÇAMENTO */}
+      <section id="orcamento" className="grain relative bg-marinho py-28">
+        <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-[1fr_1.2fr]">
+          <div className="text-white">
+            <Traços className="reveal h-8 w-12" />
+            <h2 className="reveal mt-6 font-display text-4xl font-extrabold tracking-tight sm:text-6xl">Conte o que o seu câmbio está fazendo.</h2>
+            <p className="reveal mt-6 text-lg text-white/70">Um especialista analisa e responde com o próximo passo. Sem compromisso.</p>
+            <a href={WA} target="_blank" className="reveal mt-10 inline-flex items-center gap-3 font-display text-lg font-bold text-amarelo">Prefere WhatsApp? Chame agora →</a>
+          </div>
+          <div className="reveal"><LeadForm /></div>
+        </div>
+      </section>
+
+      <footer className="bg-noite py-14 text-white/60">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-8 px-6">
+          <Image src="/hor-neg.svg" alt="Mecatrônica Presidente" width={200} height={42} />
+          <p className="text-sm">© 2026 Mecatrônica Presidente. Centro Especialista em Transmissão.</p>
+          <Link href="/login" className="text-sm hover:text-amarelo">Área da equipe</Link>
+        </div>
+      </footer>
+
+      <a href={WA} target="_blank" aria-label="WhatsApp" className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl">
+        <svg viewBox="0 0 24 24" className="h-7 w-7 fill-current"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.8a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.8 17.9L.1 24l6.3-1.6A11.8 11.8 0 1 0 12 .2z"/></svg>
+      </a>
+    </main>
   );
 }
