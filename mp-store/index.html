@@ -59,7 +59,7 @@ section{padding:46px 0}.sh{display:flex;justify-content:space-between;align-item
 .fit{font-size:12.5px;color:#147a3c;font-weight:600}
 .old{color:var(--mut);text-decoration:line-through;font-size:13px}.pr{font-family:Archivo;font-size:23px;font-weight:800;color:var(--nv)}.pix{font-size:13px;color:var(--mut)}
 .pa{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:auto;padding-top:8px}.pa .bt{min-height:42px;padding:10px;font-size:14px}
-.wq{width:44px;padding:0!important;background:#e8f8ee;color:#128c4a}
+.wq{width:44px;padding:0!important;background:#25D366;color:#fff}
 .band{background:var(--nv);color:#fff;border-radius:20px;padding:36px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:30px;align-items:center;overflow:hidden;position:relative}
 .band h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}.band h2 em{font-style:normal;color:var(--y)}.band p{color:#c9d4ee}
 .steps{display:grid;gap:10px}.steps div{background:#ffffff10;border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center}
@@ -241,7 +241,7 @@ const P=[
 ['Óleo DSG G052182 1 L','Dupla embreagem úmida',119,0,'Novo','oleo'],
 ['Motor 1.0 TSI EA211','Polo, Virtus, T-Cross, Nivus',11900,13900,'Revisado','motor14']];
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const card=([n,f,p,o,t,ill])=>`<article class="pc" onclick="location.hash='produto'"><div class="pim"><span class="tg ${t=='Mais vendido'?'y':''}">${t}</span><img src="${ill}.webp" alt="${n}" loading="lazy"></div><div class="pb"><h3>${n}</h3><div class="fit">✓ ${f}</div>${o?`<div class="old">${brl(o)}</div>`:''}<div class="pr">${brl(p)}</div><div class="pix">12x de ${brl(p/12)} sem juros</div><div class="pa"><button class="bt by" data-add>Comprar</button><a class="bt wq" href="#" data-wa="Olá! Tenho interesse em: ${n}" aria-label="Consultar no WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a></div></div></article>`;
+const card=([n,f,p,o,t,ill])=>`<article class="pc" onclick="location.hash='produto'"><div class="pim"><span class="tg ${t=='Mais vendido'?'y':''}">${t}</span><img src="${ill}.webp" alt="${n}" loading="lazy"></div><div class="pb"><h3>${n}</h3><div class="fit">✓ ${f}</div>${o?`<div class="old">${brl(o)}</div>`:''}<div class="pr">${brl(p)}</div><div class="pix">12x de ${brl(p/12)} sem juros</div><div class="pa"><button class="bt by" data-add>Comprar</button><a class="bt wq" href="#" data-wa="Olá! Tenho interesse em: ${n}" aria-label="Consultar no WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z" fill-rule="evenodd"/></svg></a></div></div></article>`;
 document.getElementById('best').innerHTML=P.slice(0,8).map(card).join('');
 document.getElementById('all').innerHTML=P.map(card).join('');
 document.getElementById('rel').innerHTML=[P[1],P[2],P[5],P[3]].map(card).join('');
