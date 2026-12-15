@@ -273,7 +273,7 @@ document.getElementById('all').innerHTML=P.map(card).join('');
 document.getElementById('rel').innerHTML=[P[1],P[2],P[5],P[3]].map(card).join('');
 const cats=[['Câmbios automáticos','186 itens','auto6'],['DSG','74 itens','dsg'],['CVT','52 itens','cvt'],['Mecatrônicas','63 itens','meca'],['Embreagens','91 itens','embreagem'],['Motores','28 itens','motor20']];
 document.getElementById('cats').innerHTML=cats.map(([n,s,i])=>`<a href="#lista"><img src="${i}.webp" alt="" loading="lazy">${n}<small>${s}</small></a>`).join('');
-{const sl=[...document.querySelectorAll('.hs .sl')],dt=[...document.querySelectorAll('.hs .dots button')];let k=0,tm;const go=i=>{k=(i+3)%3;sl.forEach((x,j)=>x.classList.toggle('on',j==k));dt.forEach((x,j)=>x.classList.toggle('on',j==k))};const run=()=>{clearInterval(tm);tm=setInterval(()=>go(k+1),6000)};dt.forEach((d,j)=>d.onclick=()=>{go(j);run()});run()}
+{const sl=[...document.querySelectorAll('.hs .sl')],dt=[...document.querySelectorAll('.hs .dots button')];let k=0,tm;const go=i=>{k=(i+3)%3;sl.forEach((x,j)=>x.classList.toggle('on',j==k));dt.forEach((x,j)=>x.classList.toggle('on',j==k))};const run=()=>{clearInterval(tm);tm=setInterval(()=>go(k+1),2000)};dt.forEach((d,j)=>d.onclick=()=>{go(j);run()});run()}
 document.getElementById('gm').innerHTML='<img src="dsg.webp" alt="Câmbio DSG DQ200">';
 document.getElementById('th').innerHTML=['dsg','meca','embreagem','valvulas'].map(s=>`<div><img src="${s}.webp" alt=""></div>`).join('');
 const models={Volkswagen:['Jetta','Golf','Polo','T-Cross','Tiguan','Amarok'],Audi:['A3','A4','Q3'],Jeep:['Renegade','Compass','Commander'],Fiat:['Toro','Pulse','Fastback'],Toyota:['Corolla','Corolla Cross','Yaris'],Honda:['Civic','HR-V','City'],Nissan:['Kicks','Versa','Sentra']};
