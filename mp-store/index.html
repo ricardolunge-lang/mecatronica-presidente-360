@@ -20,7 +20,7 @@ header{background:var(--nv);color:#fff;position:sticky;top:0;z-index:20;box-shad
 .ha{display:flex;gap:18px;font-size:14px;align-items:center}.ha span{display:flex;align-items:center;gap:6px}
 .cart{background:var(--nv2);border-radius:10px;padding:9px 13px;position:relative}.cart i{position:absolute;top:-6px;right:-6px;background:var(--y);color:var(--nv);font-style:normal;font-weight:800;font-size:11px;border-radius:9px;padding:1px 6px}
 nav.cats{background:var(--nv2)}nav.cats .w{display:flex;gap:26px;overflow-x:auto;padding:11px 20px;font-size:14.5px;font-weight:600;white-space:nowrap}
-nav.cats a{opacity:.85}nav.cats a:hover{opacity:1;color:var(--y)}
+nav.cats a{opacity:.85}@media(max-width:820px){nav.cats .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;overflow:visible;white-space:normal;font-size:13px;padding:10px 14px;text-align:center}nav.cats a{line-height:1.25}}nav.cats a:hover{opacity:1;color:var(--y)}
 @media(max-width:820px){.ha span{display:none}.hb{flex-wrap:wrap;gap:12px}.sr{order:3;flex-basis:100%}.lg img{height:32px}}
 /* hero */
 .hero{background:radial-gradient(circle at 80% 30%,#0d3a85,transparent 60%),var(--nv);color:#fff;padding:36px 0 0}
